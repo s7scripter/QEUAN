@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>NOBIDO FILES</title>
+  <style>
+    :root{color-scheme:dark;--bg:#09090c;--panel:#111116;--line:#292932;--red:#f04452;--muted:#9999a6;--white:#f5f5f7}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#3a1018 0,transparent 42%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:26px 16px}
+    .wrap{width:min(760px,100%);margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 48px}
+    .brand{font-size:18px;font-weight:900;letter-spacing:1.5px}.brand span{color:var(--red)}
+    .status{font-size:11px;color:#8be0a4;border:1px solid #245a37;background:#102319;padding:7px 11px;border-radius:30px}
+    .hero{text-align:center;margin-bottom:28px}
+    .eyebrow{color:var(--red);font-size:11px;font-weight:800;letter-spacing:2px}
+    h1{font-size:clamp(30px,7vw,48px);margin:10px 0 8px;letter-spacing:-1.5px}
+    .sub{color:var(--muted);font-size:14px;line-height:1.8;margin:0}
+    .card{background:linear-gradient(145deg,#15151c,#0f0f14);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 60px #0008}
+    .drop{border:1.5px dashed #454550;border-radius:16px;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;transition:.2s;cursor:pointer;background:#ffffff03}
+    .drop.drag{border-color:var(--red);background:#f0445210}
+    .upload-icon{width:58px;height:58px;border-radius:18px;background:#32151b;color:#ff6975;display:grid;place-items:center;margin-bottom:14px}
+    .upload-icon svg{width:28px;height:28px}
+    .drop strong{font-size:17px}.drop p{font-size:12px;color:var(--muted);margin:8px 0 16px}
+    .choose{background:var(--red);border:0;color:white;padding:11px 20px;border-radius:10px;font-weight:800;cursor:pointer}
+    input[type=file]{display:none}
+    .formats{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:17px}
+    .formats span{font-size:10px;color:#b9b9c4;background:#202028;border:1px solid #30303a;padding:6px 9px;border-radius:7px}
+    .filebox{display:none;margin-top:16px;background:#0b0b10;border:1px solid var(--line);border-radius:14px;padding:14px}
+    .filetop{display:flex;align-items:center;gap:12px}
+    .fileicon{width:42px;height:42px;display:grid;place-items:center;background:#28151a;border-radius:11px;color:#ff7580;font-weight:900;font-size:12px;flex-shrink:0}
+    .filename{font-size:13px;font-weight:700;overflow-wrap:anywhere}.filesize{font-size:11px;color:var(--muted);margin-top:4px}
+    .linkarea{display:none;margin-top:14px}
+    .linkarea label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
+    .linkrow{display:flex;gap:8px}
+    .linkrow input{min-width:0;flex:1;background:#17171e;border:1px solid #33333d;border-radius:9px;color:#ddd;padding:11px;font-size:11px;direction:ltr}
+    .copy{background:#282830;color:white;border:1px solid #3b3b46;border-radius:9px;padding:0 14px;cursor:pointer;font-weight:700}
+    .download{display:block;text-align:center;text-decoration:none;background:#202027;color:white;border:1px solid #383842;border-radius:10px;padding:11px;margin-top:10px;font-size:12px;font-weight:700}
+    .note{font-size:11px;color:#aaa;line-height:1.8;margin:17px 2px 0}
+    footer{text-align:center;color:#666674;font-size:11px;margin:26px 0 8px}
+    @media(max-width:480px){body{padding:18px 12px}header{margin-bottom:38px}.card{padding:13px}.drop{min-height:205px}.linkrow{flex-direction:column}.copy{padding:11px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">NOBIDO <span>FILES</span></div>
+      <div class="status">● READY</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">SIMPLE FILE HOSTING</div>
+      <h1>ارفع ملفاتك بسهولة.</h1>
+      <p class="sub">اختار ملفك واحصل على رابط تحميل مباشر لمشاركته.</p>
+    </section>
+
+    <section class="card">
+      <div class="drop" id="drop">
+        <div class="upload-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+        </div>
+        <strong>اسحب الملف إلى هنا</strong>
+        <p>أو اختار ملف من جهازك</p>
+        <button class="choose" id="choose" type="button">اختيار ملف</button>
+        <input id="file" type="file">
+      </div>
+
+      <div class="formats">
+        <span>APK</span><span>IPA</span><span>EXE</span><span>ZIP</span><span>PDF</span><span>MP4</span><span>ANY FILE</span>
+      </div>
+
+      <div class="filebox" id="filebox">
+        <div class="filetop">
+          <div class="fileicon" id="ext">FILE</div>
+          <div style="min-width:0">
+            <div class="filename" id="filename"></div>
+            <div class="filesize" id="filesize"></div>
+          </div>
+        </div>
+        <div class="linkarea" id="linkarea">
+          <label>رابط الملف المؤقت</label>
+          <div class="linkrow">
+            <input id="url" readonly>
+            <button class="copy" id="copy" type="button">نسخ الرابط</button>
+          </div>
+          <a class="download" id="download" download>تحميل الملف</a>
+        </div>
+      </div>
+      <p class="note">تنبيه: هذه نسخة تجريبية تعمل داخل المتصفح. الرابط مؤقت ويعمل على نفس الجهاز/جلسة المتصفح، ولا يعني أن الملف انرفع إلى GitHub أو صار متاحاً للآخرين.</p>
+    </section>
+    <footer>© 2026 NOBIDO FILES — ALL RIGHTS RESERVED</footer>
+  </main>
+
+  <script>
+    const input = document.getElementById('file');
+    const drop = document.getElementById('drop');
+    const filebox = document.getElementById('filebox');
+    const linkarea = document.getElementById('linkarea');
+    let currentUrl = null;
+
+    document.getElementById('choose').addEventListener('click', () => input.click());
+    drop.addEventListener('click', e => { if(e.target.id !== 'choose') input.click(); });
+    input.addEventListener('change', () => { if(input.files[0]) showFile(input.files[0]); });
+
+    ['dragenter','dragover'].forEach(name => drop.addEventListener(name, e => {
+      e.preventDefault(); drop.classList.add('drag');
+    }));
+    ['dragleave','drop'].forEach(name => drop.addEventListener(name, e => {
+      e.preventDefault(); drop.classList.remove('drag');
+    }));
+    drop.addEventListener('drop', e => {
+      const f = e.dataTransfer.files[0];
+      if(f) showFile(f);
+    });
+
+    function formatSize(bytes){
+      if(bytes < 1024) return bytes + ' B';
+      if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+      if(bytes < 1024*1024*1024) return (bytes/1024/1024).toFixed(2) + ' MB';
+      return (bytes/1024/1024/1024).toFixed(2) + ' GB';
+    }
+    function showFile(file){
+      if(currentUrl) URL.revokeObjectURL(currentUrl);
+      currentUrl = URL.createObjectURL(file);
+      const ext = file.name.includes('.') ? file.name.split('.').pop().slice(0,6).toUpperCase() : 'FILE';
+      document.getElementById('ext').textContent = ext;
+      document.getElementById('filename').textContent = file.name;
+      document.getElementById('filesize').textContent = formatSize(file.size);
+      document.getElementById('url').value = currentUrl;
+      document.getElementById('download').href = currentUrl;
+      document.getElementById('download').download = file.name;
+      filebox.style.display = 'block';
+      linkarea.style.display = 'block';
+    }
+    document.getElementById('copy').addEventListener('click', async () => {
+      const field = document.getElementById('url');
+      try {
+        await navigator.clipboard.writeText(field.value);
+        document.getElementById('copy').textContent = 'تم النسخ ✓';
+      } catch {
+        field.select();
+        document.execCommand('copy');
+        document.getElementById('copy').textContent = 'تم النسخ ✓';
+      }
+      setTimeout(() => document.getElementById('copy').textContent = 'نسخ الرابط', 1800);
+    });
+  </script>
+</body>
+</html>
